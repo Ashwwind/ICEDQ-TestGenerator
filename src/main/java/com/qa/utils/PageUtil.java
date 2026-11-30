@@ -156,13 +156,13 @@ public class PageUtil extends Base {
 
         } catch (TimeoutException te) {
             try {
-                WebElement element = new WebDriverWait(driver, Duration.ofSeconds(timeout + 10))
+                WebElement element = new WebDriverWait(driver, Duration.ofSeconds(timeout + 5))
                         .until(ExpectedConditions.visibilityOfElementLocated(by));
 
                 ((JavascriptExecutor) driver).executeScript(
                         "arguments[0].scrollIntoView({block:'center'});", element);
 
-                return new WebDriverWait(driver, Duration.ofSeconds(timeout + 10))
+                return new WebDriverWait(driver, Duration.ofSeconds(timeout + 5))
                         .until(ExpectedConditions.visibilityOfElementLocated(by))
                         .isDisplayed();
 
@@ -229,13 +229,13 @@ public class PageUtil extends Base {
             WebDriver driver, By by, String label, int timeout, boolean waitForLoader) {
 
         try {
-            if (!isDisplayed(driver, by, 50, waitForLoader)) {
+            if (!isDisplayed(driver, by, 5, waitForLoader)) {
                 ExtentManager.logInfo(label + " is not displayed. Click aborted.");
                 return false;
             }
 
             // Loader already handled by isDisplayed()
-            if (!validateField(driver, by, "label", 50, false)) {
+            if (!validateField(driver, by, "label", 5, false)) {
                 ExtentManager.logInfo(label + " validation failed. Click aborted.");
                 return false;
             }
@@ -321,14 +321,16 @@ public class PageUtil extends Base {
 
             ExtentManager.logInfo("Entering value on " + label + " input: " + input);
 
-            WebElement element = waitForElements(driver, 50).until(ExpectedConditions.visibilityOfElementLocated(locator));
+            WebElement element = waitForElements(driver, 30).until(ExpectedConditions.visibilityOfElementLocated(locator));
 
             try {
                 // Clear existing value
                 element.clear();
+                waitForSeconds(1);
 
                 // Normal sendKeys
                 element.sendKeys(input);
+                waitForSeconds(1);
 
             } catch (Exception e1) {
                 ExtentManager.logInfo("Normal sendKeys failed, trying JS fallback");
@@ -357,12 +359,13 @@ public class PageUtil extends Base {
 
             ExtentManager.logInfo("Pressing ENTER on " + label + "->" + locator);
 
-            WebElement element = waitForElements(driver, 40).until(ExpectedConditions.elementToBeClickable(locator));
+            WebElement element = waitForElements(driver, 30).until(ExpectedConditions.elementToBeClickable(locator));
 
             try {
                 // Ensure focus before pressing ENTER
                 element.click();
                 element.sendKeys(Keys.ENTER);
+                waitForSeconds(1);
 
             } catch (Exception e1) {
                 ExtentManager.logInfo("Normal ENTER failed, trying Actions fallback");

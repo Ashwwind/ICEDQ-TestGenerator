@@ -768,13 +768,13 @@ public class TestGeneratorPage extends PageUtil {
             isInvisibleLoader(driver, loader);
 
             // Click Source UseMetadataCache
-            try {
-                if (isDisplayed(driver, sourceUseMetadataCache, 10, true)) {
-                    clickOnElement(driver, sourceUseMetadataCache, "Use Metadata Cache check box", 5, true);
-                }
-            } catch (Exception e) {
-                System.out.println("Use Metadata Cache checkbox is not displayed.");
-            }
+//            try {
+//                if (isDisplayed(driver, sourceUseMetadataCache, 10, true)) {
+//                    clickOnElement(driver, sourceUseMetadataCache, "Use Metadata Cache check box", 5, true);
+//                }
+//            } catch (Exception e) {
+//                System.out.println("Use Metadata Cache checkbox is not displayed.");
+//            }
 
             ExtentManager.logInfo("Database connection name selected successfully.");
 
@@ -794,19 +794,18 @@ public class TestGeneratorPage extends PageUtil {
             ExtentManager.logInfo("Cloud warehouse connection name selected successfully.");
 
             // Click source UseMetadataCache
-            try {
-                if (isDisplayed(driver, sourceUseMetadataCache, 10, true)) {
-                    clickOnElement(driver, sourceUseMetadataCache, "Use Metadata Cache check box", 5, true);
-                }
-            } catch (Exception e) {
-                System.out.println("Use Metadata Cache checkbox is not displayed.");
-            }
+//            try {
+//                if (isDisplayed(driver, sourceUseMetadataCache, 10, true)) {
+//                    clickOnElement(driver, sourceUseMetadataCache, "Use Metadata Cache check box", 5, true);
+//                }
+//            } catch (Exception e) {
+//                System.out.println("Use Metadata Cache checkbox is not displayed.");
+//            }
 
             // Click database dropdown
             clickOnElement(driver, clickSourceDatabaseDropdown, "database dropdown.", 20, true);
 
             sendkeysToElement(driver, enterSourceDatabaseName, "source database name", databaseName);
-            waitForSeconds(1);
             isInvisibleLoader(driver, loader);
 
             sendkeysToEnter(driver, enterSourceDatabaseName, "source database name");
@@ -819,7 +818,6 @@ public class TestGeneratorPage extends PageUtil {
         clickOnElement(driver, clickSourceSchemaDropdown, "choose source schema dropdown.", 20, true);
 
         sendkeysToElement(driver, enterSourceSchemaName, "source schema name", schemaName);
-        waitForSeconds(1);
         isInvisibleLoader(driver, loader);
 
         sendkeysToEnter(driver, enterSourceSchemaName, "source schema name");
@@ -893,13 +891,13 @@ public class TestGeneratorPage extends PageUtil {
             isInvisibleLoader(driver, loader);
 
             // Click target UseMetadataCache
-            try {
-                if (isDisplayed(driver, targetUseMetadataCache, 10,true)) {
-                    clickOnElement(driver, targetUseMetadataCache, "Use Metadata Cache check box", 5, true);
-                }
-            } catch (Exception e) {
-                System.out.println("Use Metadata Cache checkbox is not displayed.");
-            }
+//            try {
+//                if (isDisplayed(driver, targetUseMetadataCache, 10,true)) {
+//                    clickOnElement(driver, targetUseMetadataCache, "Use Metadata Cache check box", 5, true);
+//                }
+//            } catch (Exception e) {
+//                System.out.println("Use Metadata Cache checkbox is not displayed.");
+//            }
 
             ExtentManager.logInfo("Target database connection selected successfully.");
 
@@ -919,13 +917,13 @@ public class TestGeneratorPage extends PageUtil {
             ExtentManager.logInfo("Target cloud connection selected successfully.");
 
             // Click target UseMetadataCache
-            try {
-                if (isDisplayed(driver, targetUseMetadataCache, 10,true)) {
-                    clickOnElement(driver, targetUseMetadataCache, "Use Metadata Cache check box", 5, true);
-                }
-            } catch (Exception e) {
-                System.out.println("Use Metadata Cache checkbox is not displayed.");
-            }
+//            try {
+//                if (isDisplayed(driver, targetUseMetadataCache, 10,true)) {
+//                    clickOnElement(driver, targetUseMetadataCache, "Use Metadata Cache check box", 5, true);
+//                }
+//            } catch (Exception e) {
+//                System.out.println("Use Metadata Cache checkbox is not displayed.");
+//            }
 
             // Click database dropdown
             clickOnElement(driver, clickTargetDatabaseDropdown, "database dropdown.", 10, true);
@@ -944,7 +942,6 @@ public class TestGeneratorPage extends PageUtil {
         clickOnElement(driver, clickTargetSchemaDropdown, "choose target schema dropdown.", 10, true);
 
         sendkeysToElement(driver, enterSourceSchemaName, "target schema name", schemaName);
-        waitForSeconds(1);
         isInvisibleLoader(driver, loader);
 
         sendkeysToEnter(driver, enterSourceSchemaName, "target schema name");
@@ -1052,6 +1049,7 @@ public class TestGeneratorPage extends PageUtil {
 
         // Validate the preview rule is displayed or not in the list
         searchEntityUntilIsDisplayedOnPreview();
+        waitForSeconds(1);
 
         clickOnElement(driver, selectEntity, "Checkbox for entity selection", waitTime, true);
         ExtentManager.logInfo("Generated entity selected successfully.");
@@ -1182,9 +1180,15 @@ public class TestGeneratorPage extends PageUtil {
             waitForLoaderToDisappear(driver, loader, 30);
 
             // Wait for the rule name input to be present and populated
-            By ruleNameLocator2 = By.xpath("//*[@placeholder='Enter rule name']");
-            WebElement ruleName2 = waitForElementVisible(driver, ruleNameLocator2, 30);
-            new WebDriverWait(driver, Duration.ofSeconds(30)).until(_ -> !Objects.requireNonNull(ruleName2.getDomProperty("value")).isEmpty());
+         By ruleNameLocator2 = By.xpath("//input[@placeholder='Enter rule name']");
+//            WebElement ruleName2 = waitForElementVisible(driver, ruleNameLocator2, 30);
+//            new WebDriverWait(driver, Duration.ofSeconds(30)).until(_ -> !Objects.requireNonNull(ruleName2.getDomProperty("value")).isEmpty());
+
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+
+            WebElement ruleName2 = wait.until(ExpectedConditions.visibilityOfElementLocated(ruleNameLocator2));
+
+            wait.until(driver -> !driver.findElement(ruleNameLocator2).getDomProperty("value").trim().isEmpty());
 
             String ruleNameDataTestingPage = ruleName2.getDomProperty("value");
             ExtentManager.logInfo(STR."Rule Name from Data Testing Page: \{ruleNameDataTestingPage}");
@@ -1526,6 +1530,7 @@ public class TestGeneratorPage extends PageUtil {
             ExtentManager.logInfo(STR."Search Attempt: \{attempt}");
 
             clickOnElement(driver, clickOnSearchIconPreview, "Search Icon", waitTime, true);
+            waitForSeconds(1);
 
             // Wait for loader to disappear
             waitForLoaderToDisappear(driver, loader, waitTime);

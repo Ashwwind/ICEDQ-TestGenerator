@@ -135,9 +135,9 @@ public class TemplatePage extends PageUtil {
 
         // ✅ Use variable (not string)
         sendkeysToElement(driver, clickOnAccountSearchField, "Search account field", accountName);
-        waitForSeconds(2);
+        waitForSeconds(1);
         sendkeysToEnter(driver, clickOnAccountSearchField, "Search account field.");
-        waitForSeconds(2);
+        waitForSeconds(1);
 
         // ✅ Get all list items
         List<WebElement> accounts = driver.findElements(accountFilterList);
@@ -167,19 +167,17 @@ public class TemplatePage extends PageUtil {
             throw new RuntimeException("Search Field not visible");
         }
         sendkeysToElement(driver, searchField, "Search Field", templateName);
-        waitForSeconds(2);
+        waitForSeconds(1);
     }
 
     private void doClickSearchIcon() {
-//        if (!validateField(driver, searchIconButton, "Search Icon", DEFAULT_WAIT)) {
-//            throw new RuntimeException("Search Icon not visible");
-//        }
+
         clickOnElement(driver, searchIconButton, "Search Icon", 5, true);
     }
 
     private void doSelectFirstSearchResult() {
 
-        waitForSeconds(2);
+        waitForSeconds(1);
         clickOnElement(driver, searchResultFirstItem, "First Search Result", 5, true);
     }
 
@@ -204,11 +202,11 @@ public class TemplatePage extends PageUtil {
 
         waitForElements(driver, 100).until(ExpectedConditions.visibilityOfElementLocated(accountNameList));
 
-        waitForSeconds(2);
+        waitForSeconds(1);
 
         selectFromDropdown(accountNameList, accountName);
 
-        waitForSeconds(2);
+        waitForSeconds(1);
     }
 
     private void doSelectRuleType(String ruleType) {
@@ -219,7 +217,7 @@ public class TemplatePage extends PageUtil {
 
         selectFromDropdown(ruleTypeList, ruleType);
 
-        waitForSeconds(5);
+        waitForSeconds(1);
     }
 
     private void doEnterName(String name) {
@@ -349,7 +347,7 @@ public class TemplatePage extends PageUtil {
             ObjectMapper mapper = new ObjectMapper();
             Object parsed = mapper.readValue(rawJson, Object.class);
             copiedPrettyJson = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(parsed).replace("\r\n", "\n").trim();
-            waitForSeconds(5);
+            waitForSeconds(1);
         } catch (Exception e) {
             throw new RuntimeException(STR."Failed to parse JSON from ACE editor: \{e.getMessage()}", e);
         }
