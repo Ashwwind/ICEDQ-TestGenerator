@@ -610,9 +610,6 @@ public class TestGeneratorPage extends PageUtil {
     }
 
     public void clickTestGenerator() {
-//        if (!validateField(driver, testGeneratorModule, "Test Generator", waitTime)) {
-//            throw new RuntimeException("Test Generator is not visible");
-//        }
 
         clickOnElement(driver, testGeneratorModule, "Test Generator", 1, true);
     }

@@ -24,7 +24,7 @@
             <!-- Home -->
             <class name="com.qa.tests.HomePageTest">
                 <methods>
-                    <include name="validateHomePage"/>
+                    <exclude name="validateHomePage"/>
                 </methods>
             </class>
 

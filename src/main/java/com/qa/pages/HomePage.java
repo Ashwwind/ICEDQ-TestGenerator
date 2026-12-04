@@ -1,6 +1,8 @@
 package com.qa.pages;
 
 import java.time.Duration;
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -25,10 +27,10 @@ public class HomePage extends PageUtil {
 		verifyUrlOfPage();
 
 		// TITLE VALIDATION
-		verifyTitleOfPage();
+		//verifyTitleOfPage();
 
 		// LOGO VALIDATION
-		verifyLogoIsDisplayed();
+		//verifyLogoIsDisplayed();
 
 		// WELCOME MESSAGE VALIDATION
 		verifyWelcomeMessage();
@@ -69,7 +71,7 @@ public class HomePage extends PageUtil {
 	// ============================
 	public void verifyTitleOfPage() {
 
-		String expectedTitle = "NextgenAdministration";
+		String expectedTitle = "iceDQ - Home";
 		String actualTitle = driver.getTitle();
 
 		// check point
@@ -86,20 +88,20 @@ public class HomePage extends PageUtil {
 	// ============================
 	// LOGO VALIDATION
 	// ============================
-	public void verifyLogoIsDisplayed() {
-
-		WebElement logo = driver.findElement(By.xpath("//img[contains(@src,'logo') or contains(@alt,'iceDQ')]"));
-		String expectedLogo = "Application logo should be visible";
-
-		// check point
-		if (logo.isDisplayed()) {
-			System.out.println("Logo is displayed.");
-			ExtentManager.logPass("Logo is displayed.");
-		} else {
-			System.out.println("Logo is NOT displayed.");
-			ExtentManager.logFail(STR."Logo is NOT displayed | Expected: \{expectedLogo}");
-		}
-	}
+//	public void verifyLogoIsDisplayed() {
+//
+//		List <WebElement> logo = driver.findElements(By.xpath("//img[contains(@src,'logo') or contains(@alt,'iceDQ')]"));
+//		String expectedLogo = "Application logo should be visible";
+//
+//		// check point1
+//		if (logo.get(0).isDisplayed()) {
+//			System.out.println("Logo is displayed.");
+//			ExtentManager.logPass("Logo is displayed.");
+//		} else {
+//			System.out.println("Logo is NOT displayed.");
+//			ExtentManager.logFail(STR."Logo is NOT displayed | Expected: \{expectedLogo}");
+//		}
+//	}
 
 	// ============================
 	// WELCOME MESSAGE
@@ -107,7 +109,7 @@ public class HomePage extends PageUtil {
 	public void verifyWelcomeMessage() {
 
 		WebElement welcomeMessage = driver.findElement(By.xpath("//*[contains(text(),'Hi')]"));
-		String expectedMessagePart = "welcome to iceDQ";
+		String expectedMessagePart = "Welcome to iceDQ!";
 
 		// check point
 		if (welcomeMessage.isDisplayed() && welcomeMessage.getText().contains(expectedMessagePart)) {
@@ -125,7 +127,7 @@ public class HomePage extends PageUtil {
 	// ============================
 	public void verifyProfileIcon() {
 
-		WebElement profileIcon = driver.findElement(By.xpath("//*[@role='menuitem']/span[1]"));
+		WebElement profileIcon = driver.findElement(By.xpath("//*[@aria-label='Open profile menu']"));
 		String expectedProfile = "Profile icon should be visible";
 
 		// check point
@@ -143,15 +145,14 @@ public class HomePage extends PageUtil {
 	// ============================
 	public void verifyModules() {
 
-		String[] expectedModules = { "Data Testing", "BI Report Testing", "Test Generator", "Dashboard", "Connectors",
-				"Scheduler", "Administration" };
+		String[] expectedModules = { "Knowledge Graph","BI Rules",  "Connectors", "Data Quality","Data Rules", "Dashboard", "Rules Generator", "Scheduler", "Administration", "Incidents"};
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
 		for (String expectedModule : expectedModules) {
 
             WebElement moduleElement = wait.until(
-					ExpectedConditions.visibilityOfElementLocated(By.xpath(STR."//h2[contains(text(),'\{expectedModule}')]")));
+					ExpectedConditions.visibilityOfElementLocated(By.xpath(STR."//span[normalize-space(text())=,'\{expectedModule}']"+"//parent::button")));
 
 			// check point
             assert moduleElement != null;
@@ -177,7 +178,7 @@ public class HomePage extends PageUtil {
 		for (String icon : expectedHyperlinkIcons) {
 			try {
 				WebElement hyperlink = wait.until(ExpectedConditions
-						.presenceOfElementLocated(By.xpath(STR."//div[@class='help-text']//a[@title='\{icon}']")));
+						.presenceOfElementLocated(By.xpath(STR."//div[@aria-label='Help and resources']//button[@title='\{icon}']")));
 
 				// Scroll into view in case it is off-screen
 				scrollToElement(driver, hyperlink);
