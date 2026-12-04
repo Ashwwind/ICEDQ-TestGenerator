@@ -637,9 +637,7 @@ public class TestGeneratorPage extends PageUtil {
             waitForSeconds(1);
             clickOnElement(driver, enterAccountName, "Enter account name", 15, true);
             sendkeysToElement(driver, enterAccountName, "Enter account name", accountName);
-            waitForSeconds(1);
             sendkeysToEnter(driver, enterAccountName, "Search icon");
-            waitForSeconds(1);
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -759,7 +757,6 @@ public class TestGeneratorPage extends PageUtil {
             clickOnElement(driver, clickSourceDataSetConnectionDropdown, "select connection type from dropdown", 50, true);
 
             sendkeysToElement(driver, enterSourceConnectionName, "source connection name", connectionName);
-            waitForSeconds(1);
 
             sendkeysToEnter(driver, enterSourceConnectionName, "source connection name");
             isInvisibleLoader(driver, loader);
@@ -783,7 +780,6 @@ public class TestGeneratorPage extends PageUtil {
             clickOnElement(driver, clickSourceDataSetConnectionDropdown, "select connection dropdown.", 50, true);
 
             sendkeysToElement(driver, enterSourceConnectionName, "source connection name", connectionName);
-            waitForSeconds(1);
 
             sendkeysToEnter(driver, enterSourceConnectionName, "source connection name");
             isInvisibleLoader(driver, loader);
@@ -855,7 +851,6 @@ public class TestGeneratorPage extends PageUtil {
         // Enter and confirm connection name
         validateField(driver, enterSourceConnectionName, "Enter source connection name", 5,true);
         sendkeysToElement(driver, enterSourceConnectionName, "source connection name", connectionName);
-        waitForSeconds(1);
         sendkeysToEnter(driver, enterSourceConnectionName, "source connection name");
         isInvisibleLoader(driver, loader);
 
@@ -882,7 +877,6 @@ public class TestGeneratorPage extends PageUtil {
             clickOnElement(driver, clickTargetdatasetConnectionDropdown, "select target connection dropdown.", 50, true);
 
             sendkeysToElement(driver, enterTargetConnectionName, "target connection name", connectionName);
-            waitForSeconds(1);
 
             sendkeysToEnter(driver, enterTargetConnectionName, "target connection name");
             isInvisibleLoader(driver, loader);
@@ -906,7 +900,6 @@ public class TestGeneratorPage extends PageUtil {
             clickOnElement(driver, clickTargetdatasetConnectionDropdown, "select target connection dropdown.", 50, true);
 
             sendkeysToElement(driver, enterTargetConnectionName, "target connection name", connectionName);
-            waitForSeconds(1);
 
             sendkeysToEnter(driver, enterTargetConnectionName, "target connection name");
             isInvisibleLoader(driver, loader);
@@ -926,7 +919,6 @@ public class TestGeneratorPage extends PageUtil {
             clickOnElement(driver, clickTargetDatabaseDropdown, "database dropdown.", 10, true);
 
             sendkeysToElement(driver, enterTargetDatabaseName, "target database name", databaseName);
-            waitForSeconds(1);
             isInvisibleLoader(driver, loader);
 
             sendkeysToEnter(driver, enterTargetDatabaseName, "target database name");
@@ -977,7 +969,6 @@ public class TestGeneratorPage extends PageUtil {
         // Enter and confirm connection name
         validateField(driver, enterTargetConnectionName, "Enter target connection name", 5,true);
         sendkeysToElement(driver, enterTargetConnectionName, "target connection name", connectionName);
-        waitForSeconds(1);
         sendkeysToEnter(driver, enterTargetConnectionName, "target connection name");
         isInvisibleLoader(driver, loader);
 
@@ -1046,7 +1037,6 @@ public class TestGeneratorPage extends PageUtil {
 
         // Validate the preview rule is displayed or not in the list
         searchEntityUntilIsDisplayedOnPreview();
-        waitForSeconds(1);
 
         clickOnElement(driver, selectEntity, "Checkbox for entity selection", waitTime, true);
         ExtentManager.logInfo("Generated entity selected successfully.");
@@ -1526,8 +1516,8 @@ public class TestGeneratorPage extends PageUtil {
 
             ExtentManager.logInfo(STR."Search Attempt: \{attempt}");
 
-            clickOnElement(driver, clickOnSearchIconPreview, "Search Icon", waitTime, true);
             waitForSeconds(1);
+            clickOnElement(driver, clickOnSearchIconPreview, "Search Icon", waitTime, true);
 
             // Wait for loader to disappear
             waitForLoaderToDisappear(driver, loader, waitTime);
